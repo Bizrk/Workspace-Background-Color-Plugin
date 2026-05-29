@@ -1,0 +1,13 @@
+{
+    "workbench.colorCustomizations": {
+        "editor.background": "#2e2424ff",
+        "terminal.background": "#2e2424ff",
+        "titleBar.activeBackground": "#7c3838ff",
+        "titleBar.inactiveBackground": "#7c3838ff",
+        "statusBar.background": "#201616",
+        "statusBar.noFolderBackground": "#201616",
+        "statusBar.debuggingBackground": "#201616",
+        "activityBar.background": "#281c1c",
+        "editor.selectionBackground": "#e41a1a71"
+    }
+}

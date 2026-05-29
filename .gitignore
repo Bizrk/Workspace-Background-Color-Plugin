@@ -1,0 +1,17 @@
+# Dependency directories
+node_modules/
+
+# Compiled files
+dist/
+out/
+
+# VSIX packaging files
+*.vsix
+
+# Image files exclusion (preserve extension icon)
+*.png
+!icon.png
+
+# Local workspace configurations
+.workspacetheme
+.vscode/project-state.json

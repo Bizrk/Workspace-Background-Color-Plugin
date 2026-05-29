@@ -1,0 +1,10 @@
+.vscode/**
+src/**
+tsconfig.json
+Build-Workspace.ps1
+.workspacetheme
+.vscodeignore
+node_modules/**
+*.png
+!icon.png
+*.vsix

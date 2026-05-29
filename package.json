@@ -1,0 +1,61 @@
+{
+    "name":  "workspace-background-color",
+    "displayName":  "Workspace Background Color",
+    "description":  "Dynamically sets workspace theme colors based on a .workspacetheme file.",
+    "version":  "0.1.14",
+    "publisher":  "BirknerDev",
+    "author":  "Adam Birkner, birkner.dev, Bizrk",
+    "repository":  {
+                       "type":  "git",
+                       "url":  "https://github.com/Bizrk/Workspace-Background-Color-Plugin.git"
+                   },
+    "icon":  "icon.png",
+    "license":  "MIT",
+    "keywords":  [
+                     "workspace",
+                     "theme",
+                     "background",
+                     "color",
+                     "titlebar"
+                 ],
+    "engines":  {
+                    "vscode":  "^1.80.0"
+                },
+    "categories":  [
+                       "Themes",
+                       "Other"
+                   ],
+    "activationEvents":  [
+                             "onStartupFinished"
+                         ],
+    "main":  "./dist/extension.js",
+    "contributes":  {
+                        "commands":  [
+                                         {
+                                             "command":  "workspace-background-color.reload",
+                                             "title":  "Workspace Theme: Reload Theme"
+                                         },
+                                         {
+                                             "command":  "workspace-background-color.createDefault",
+                                             "title":  "Workspace Theme: Create Default Theme File"
+                                         },
+                                         {
+                                             "command":  "workspace-background-color.clear",
+                                             "title":  "Workspace Theme: Clear Customizations"
+                                         }
+                                     ]
+                    },
+    "scripts":  {
+                    "vscode:prepublish":  "npm run package",
+                    "compile":  "npm run check-types \u0026\u0026 esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node",
+                    "watch":  "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --watch",
+                    "package":  "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --minify",
+                    "check-types":  "tsc --noEmit"
+                },
+    "devDependencies":  {
+                            "@types/node":  "^20.11.0",
+                            "@types/vscode":  "^1.80.0",
+                            "esbuild":  "^0.20.0",
+                            "typescript":  "^5.3.3"
+                        }
+}
