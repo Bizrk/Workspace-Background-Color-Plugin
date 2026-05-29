@@ -49,7 +49,7 @@ jobs:
 
       - name: Publish to VS Code Marketplace
         # This step will only execute if you have configured VSCE_PAT inside your GitHub Repository Secrets!
-        if: env.VSCE_PAT != ''
+        if: ${{ secrets.VSCE_PAT != '' }}
         run: npx @vscode/vsce publish -p ${{ secrets.VSCE_PAT }}
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
