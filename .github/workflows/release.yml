@@ -9,6 +9,10 @@ jobs:
   release:
     name: Build & Release VSIX
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # Required to create release and upload assets
+    env:
+      VSCE_PAT: ${{ secrets.VSCE_PAT }} # Safely mapped at job level for conditionals
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -49,7 +53,5 @@ jobs:
 
       - name: Publish to VS Code Marketplace
         # This step will only execute if you have configured VSCE_PAT inside your GitHub Repository Secrets!
-        if: ${{ secrets.VSCE_PAT != '' }}
-        run: npx @vscode/vsce publish -p ${{ secrets.VSCE_PAT }}
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        if: env.VSCE_PAT != ''
+        run: npx @vscode/vsce publish -p ${{ env.VSCE_PAT }}
