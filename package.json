@@ -2,7 +2,7 @@
     "name":  "workspace-background-color",
     "displayName":  "Workspace Background Color",
     "description":  "Dynamically sets workspace theme colors based on a .workspacetheme file.",
-    "version":  "0.1.14",
+    "version":  "0.1.15",
     "publisher":  "BirknerDev",
     "author":  "Adam Birkner, birkner.dev, Bizrk",
     "repository":  {

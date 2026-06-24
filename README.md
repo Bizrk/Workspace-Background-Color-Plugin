@@ -1,5 +1,7 @@
 # Workspace Background Color VS Code Extension
 
+[![GitHub](https://img.shields.io/badge/GitHub-Bizrk%2FWorkspace--Background--Color--Plugin-blue?logo=github)](https://github.com/Bizrk/Workspace-Background-Color-Plugin)
+
 A premium, lightweight, and reactive VS Code extension that dynamically sets your workspace colors based on a `.workspacetheme` configuration file in the project's root. Designed specifically to help you tell apart multiple open projects at a glance!
 
 ---
@@ -21,9 +23,13 @@ Instead of creating the file manually, open the Command Palette (**Ctrl+Shift+P*
 
 This automatically generates a fully pre-configured `.workspacetheme` file in your workspace root, opens it for editing, and instantly applies the default colors!
 
-### 2. Copy-Pasteable Theme Template
-If you prefer to create it manually, place a `.workspacetheme` file in the root of your project folder. Below is the entire copy-pasteable theme file featuring a default Cherry Red layout and matching Red, Green, and Blue dark/light options in the commented-out section:
+### 2. Ready-to-Use Theme Templates
 
+If you prefer to create the configuration manually, place a `.workspacetheme` file in the root of your project folder and paste any of the curated presets below:
+
+#### 🕶️ Dark Mode Presets
+
+##### 🔴 Cherry Red
 ```json
 {
   "backgroundColor": "#1a1212",
@@ -31,53 +37,63 @@ If you prefer to create it manually, place a `.workspacetheme` file in the root 
   "statusBarBackgroundColor": "#201616",
   "activityBarBackgroundColor": "#281c1c",
   "textHighlightColor": "#ff555522"
+}
+```
 
-  // =======================================================
-  // PRE-CONFIGURED ALIGNING WINDOW IDENTIFIERS
-  // To switch theme, copy and paste one of the sets below over the active keys above.
-  // =======================================================
+##### 🟢 Forest Green
+```json
+{
+  "backgroundColor": "#121a12",
+  "titleBarBackgroundColor": "#1c281c",
+  "statusBarBackgroundColor": "#162016",
+  "activityBarBackgroundColor": "#1c281c",
+  "textHighlightColor": "#55ff5522"
+}
+```
 
-  // --- 🔴 CHERRY RED (Muted Dark Red) ---
-  // "backgroundColor": "#1a1212",
-  // "titleBarBackgroundColor": "#281c1c",
-  // "statusBarBackgroundColor": "#201616",
-  // "activityBarBackgroundColor": "#281c1c",
-  // "textHighlightColor": "#ff555522",
+##### 🔵 Ocean Blue
+```json
+{
+  "backgroundColor": "#12121a",
+  "titleBarBackgroundColor": "#1c1c28",
+  "statusBarBackgroundColor": "#161620",
+  "activityBarBackgroundColor": "#1c1c28",
+  "textHighlightColor": "#5555ff22"
+}
+```
 
-  // --- 🟢 FOREST GREEN (Muted Dark Green) ---
-  // "backgroundColor": "#121a12",
-  // "titleBarBackgroundColor": "#1c281c",
-  // "statusBarBackgroundColor": "#162016",
-  // "activityBarBackgroundColor": "#1c281c",
-  // "textHighlightColor": "#55ff5522",
+#### ☀️ Light Mode Presets
 
-  // --- 🔵 OCEAN BLUE (Muted Dark Blue) ---
-  // "backgroundColor": "#12121a",
-  // "titleBarBackgroundColor": "#1c1c28",
-  // "statusBarBackgroundColor": "#161620",
-  // "activityBarBackgroundColor": "#1c1c28",
-  // "textHighlightColor": "#5555ff22",
+##### 🌸 Light Cherry Red
+```json
+{
+  "backgroundColor": "#fff5f5",
+  "titleBarBackgroundColor": "#ffe5e5",
+  "statusBarBackgroundColor": "#ffd5d5",
+  "activityBarBackgroundColor": "#ffe5e5",
+  "textHighlightColor": "#ff555533"
+}
+```
 
-  // --- 🌸 LIGHT CHERRY (Muted Light Red) ---
-  // "backgroundColor": "#fff5f5",
-  // "titleBarBackgroundColor": "#ffe5e5",
-  // "statusBarBackgroundColor": "#ffd5d5",
-  // "activityBarBackgroundColor": "#ffe5e5",
-  // "textHighlightColor": "#ff555533",
+##### 🍃 Light Forest Green
+```json
+{
+  "backgroundColor": "#f5fff5",
+  "titleBarBackgroundColor": "#e5ffe5",
+  "statusBarBackgroundColor": "#d5ffd5",
+  "activityBarBackgroundColor": "#e5ffe5",
+  "textHighlightColor": "#55ff5533"
+}
+```
 
-  // --- 🍃 LIGHT FOREST (Muted Light Green) ---
-  // "backgroundColor": "#f5fff5",
-  // "titleBarBackgroundColor": "#e5ffe5",
-  // "statusBarBackgroundColor": "#d5ffd5",
-  // "activityBarBackgroundColor": "#e5ffe5",
-  // "textHighlightColor": "#55ff5533",
-
-  // --- 🐳 LIGHT OCEAN (Muted Light Blue) ---
-  // "backgroundColor": "#f5f5ff",
-  // "titleBarBackgroundColor": "#e5e5ff",
-  // "statusBarBackgroundColor": "#d5d5ff",
-  // "activityBarBackgroundColor": "#e5e5ff",
-  // "textHighlightColor": "#5555ff33"
+##### 🐳 Light Ocean Blue
+```json
+{
+  "backgroundColor": "#f5f5ff",
+  "titleBarBackgroundColor": "#e5e5ff",
+  "statusBarBackgroundColor": "#d5d5ff",
+  "activityBarBackgroundColor": "#e5e5ff",
+  "textHighlightColor": "#5555ff33"
 }
 ```
 
@@ -93,28 +109,10 @@ Access these commands from the Command Palette (**Ctrl+Shift+P** / **Cmd+Shift+P
 
 ---
 
-## Development, Debugging & Bundling
+## 🔗 GitHub Repository
 
-### Running the Extension Locally
-1. Open this workspace folder in VS Code.
-2. Open a terminal in the directory and run `npm install`.
-3. Press **F5** (or click **Run Extension** in the Debug panel).
-4. A new **[Extension Development Host]** window will spin up where your extension is fully active for live testing!
+Visit our [GitHub Repository](https://github.com/Bizrk/Workspace-Background-Color-Plugin) to check the source code, report issues, request features, or contribute.
 
-### Auto-Building and Packaging to `.vsix`
-We have included a highly convenient PowerShell script to automate version increments, compilation, and building:
-1. Open your terminal in the project root.
-2. Run the build script:
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\Build-Workspace.ps1
-   ```
-3. This will automatically:
-   - Increment the patch version in `package.json` (e.g. `0.1.1` -> `0.1.2`).
-   - Compile and minify your TypeScript files using `esbuild`.
-   - Package it into a portable installation file (e.g. `workspace-background-color-0.1.2.vsix`).
+## 🛠️ Developer Guide
 
-### Installing Your Packaged Extension
-You can install your packaged `.vsix` directly into your main VS Code instance:
-1. Open the Extensions sidebar in VS Code (**Ctrl+Shift+X** / **Cmd+Shift+X**).
-2. Click the `...` menu (Views and More Actions) in the top-right corner.
-3. Select **Install from VSIX...** and select your generated `.vsix` file.
+If you want to contribute, build the project from source, or test local changes, check out the [Developer Documentation](./README-DEV.md) for full instructions on local setup, debugging, scripts, and our packaging pipeline.
